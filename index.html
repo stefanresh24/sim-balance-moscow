@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#102b2b">
 <meta name="description" content="СИМ:БАЛАНС — сценарный помощник городской микромобильности Москвы. Учебный прототип на синтетических данных.">
@@ -673,54 +673,285 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 </style>
 <style>
-:root{--ink:#172f35;--muted:#697d80;--line:#e1e9e5;--paper:#f3f7f4;--white:#fff;--green:#167b62;--green-dark:#105c4a;--mint:#e2f2eb;--lime:#d4f27b;--blue:#34739a;--blue-soft:#eaf3f8;--violet:#7957bd;--violet-soft:#f1edfb;--amber:#a96d19;--amber-soft:#fff5e3;--red:#b64a4a;--shadow:0 12px 32px rgba(20,50,48,.07);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9ed5bd;outline-offset:2px}.wrap{max-width:1500px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;flex:none}.brand h1{margin:0;font-size:20px;letter-spacing:-.05em}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px}.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.pill{border-radius:999px;padding:8px 11px;font-size:10px;font-weight:850;letter-spacing:.04em;border:1px solid var(--line);background:#fff;color:#5e7074}.pill.demo{background:var(--amber-soft);border-color:#f0dfbd;color:#885c1c}.hero{background:linear-gradient(112deg,#102b2b 0%,#1d5147 72%,#377b60 130%);color:#fff;padding:27px 28px;border-radius:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-170px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.hero-content{position:relative;z-index:1;max-width:850px}.eyebrow,.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--green);margin:0 0 8px}.hero .eyebrow{color:var(--lime)}.hero h2{font-size:clamp(25px,3vw,39px);line-height:1.04;letter-spacing:-.055em;max-width:770px;margin:0}.hero p{margin:12px 0 0;color:#dcebe5;max-width:740px;font-size:13px;line-height:1.6}.hero-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.hero-chips span{border:1px solid #ffffff2a;background:#ffffff10;color:#e5f2eb;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:750}.story{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 16px;margin-bottom:16px;box-shadow:0 4px 15px #142f2d08}.story strong{font-size:12px}.story p{font-size:11px;line-height:1.5;color:var(--muted);margin:4px 0 0}.story-mark{white-space:nowrap;background:var(--violet-soft);color:#5d439d;padding:9px 11px;border-radius:10px;font-size:10px;font-weight:900}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.nav button{border:1px solid var(--line);background:#fff;color:#5e7274;border-radius:11px;padding:10px 14px;font-size:11px;font-weight:850}.nav button.active{background:var(--ink);border-color:var(--ink);color:#fff}.view{display:none}.view.active{display:block}.grid-main{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:15px;align-items:start}.left,.right{display:grid;gap:14px;min-width:0}.card,.map-card,.result-card,.forecast-card,.game-card,.source-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}.card,.source-card{padding:17px}.card h3,.source-card h3{margin:0 0 13px;font-size:16px;letter-spacing:-.03em}.field{margin-bottom:12px}.field label,.labelrow{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;font-weight:800;color:#43595e;margin-bottom:7px}.field input[type=text],.field select{width:100%;padding:10px 11px;border:1px solid #dfe7e3;border-radius:10px;background:#fbfcfb;color:var(--ink);font-size:12px}.field input[type=range]{width:100%;accent-color:var(--green);margin:5px 0 10px}.field input[type=number]{width:92px;border:1px solid var(--line);border-radius:8px;padding:6px}.coordinate{font-size:9px;color:#859397;font-weight:500}.rowbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.mini{padding:7px 9px;border:1px solid #dfe7e3;border-radius:9px;background:#fff;color:#5c7073;font-size:10px;font-weight:750}.mini.active{border-color:#85bba7;background:var(--mint);color:var(--green-dark)}.presets{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}.preset{border:1px solid #e0e8e4;background:#fff;padding:7px 9px;border-radius:999px;font-size:9px;color:#5c7073}.divider{height:1px;background:var(--line);margin:14px 0}.range{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#607477;font-weight:750}.range strong{color:var(--ink)}.segments{display:grid;grid-template-columns:repeat(3,1fr);background:#eef3f0;padding:4px;border-radius:10px;gap:3px}.segments button{border:0;border-radius:8px;background:transparent;color:#6b7b7d;padding:8px 4px;font-size:10px;font-weight:850}.segments button.active{background:#fff;color:var(--green-dark);box-shadow:0 2px 6px #173a3012}.primary{width:100%;padding:12px 14px;border:0;border-radius:11px;background:var(--green);color:white;font-size:12px;font-weight:900;box-shadow:0 5px 13px #167b6224}.primary:hover{background:var(--green-dark)}.secondary{padding:10px 12px;border:1px solid #dfe7e3;border-radius:10px;background:#fff;color:var(--ink);font-size:10px;font-weight:850}.hint{font-size:9px;color:#829196;line-height:1.5;margin:9px 0 0}.map-card{overflow:hidden}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}.map-head strong{font-size:12px}.map-actions{display:flex;gap:6px;flex-wrap:wrap}.map-actions select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:10px;color:var(--ink)}#map{width:100%;height:500px;background:#e6eeea}.map-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;border-top:1px solid var(--line);font-size:9px;color:#7b898c}.legend{display:flex;gap:11px;flex-wrap:wrap}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.status{border-radius:9px;padding:8px 10px;background:#f2f6f3;color:#62767a;font-size:10px;line-height:1.5;margin-top:9px}.status.warn{background:var(--amber-soft);color:#845b20}.status.good{background:var(--mint);color:var(--green-dark)}.result-card,.forecast-card,.game-card{padding:16px}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.sectionhead h3{margin:0;font-size:15px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.45}.count{background:var(--mint);color:var(--green-dark);border-radius:999px;padding:7px 9px;font-size:9px;font-weight:900;white-space:nowrap}.scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.scenario{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fff;min-width:0;cursor:pointer;position:relative}.scenario.active{border:2px solid var(--green);padding:10px;background:#fbfefc}.scenario-title{font-size:9px;color:#738184;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.scenario-price{font-size:24px;font-weight:950;letter-spacing:-.05em;margin:7px 0 3px;color:var(--ink)}.scenario-meta{font-size:9px;color:#6c7d80;line-height:1.5}.scenario-device{font-size:10px;font-weight:850;margin-top:8px;overflow-wrap:anywhere}.scenario-reason{font-size:9px;color:#7d898c;line-height:1.45;margin-top:5px}.selected-tag{position:absolute;right:7px;top:7px;border-radius:999px;background:var(--mint);color:var(--green-dark);font-size:8px;font-weight:900;padding:4px 6px}.stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.stat{background:#f1f5f3;border-radius:9px;padding:8px 9px;color:#687b7e;font-size:9px}.stat strong{color:var(--ink);margin-left:3px}.device-area{margin-top:14px}.device-area h4{font-size:11px;margin:0 0 8px}.devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.device{border:1px solid var(--line);border-radius:11px;padding:9px;text-align:left;background:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0}.device.selected{border-color:#82b99f;background:#fbfefc}.device b{font-size:10px}.device small{display:block;color:#78888a;font-size:9px;line-height:1.45;margin-top:3px}.device strong{white-space:nowrap;font-size:11px}.callout{margin-top:11px;background:var(--blue-soft);color:#496d80;padding:10px 11px;border-radius:10px;font-size:10px;line-height:1.5}.callout.warn{background:var(--amber-soft);color:#835a1d}.forecast-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.forecast-controls label{font-size:10px;font-weight:850;color:#52686a}.forecast-controls select{margin-left:6px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:10px}.hourly{display:flex;align-items:stretch;gap:3px;height:130px;margin:12px 0 6px}.hour{border:0;background:transparent;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-radius:6px;padding:2px}.hour:hover{background:#f2f7f4}.hour .bar{width:100%;min-height:3px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#8bcba9,#167b62)}.hour.active .bar{background:linear-gradient(180deg,#eac16e,#b87922)}.hour small{font-size:8px;color:#748387}.hour.active small{font-weight:900;color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{border:1px solid var(--line);border-radius:11px;padding:10px}.metric strong{display:block;font-size:18px;letter-spacing:-.04em}.metric span{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:800;letter-spacing:.05em}.game-hero{background:linear-gradient(110deg,#30234c,#664d9c);padding:19px;border-radius:15px;color:#fff;margin-bottom:13px}.game-hero h3{font-size:20px;margin:0}.game-hero p{font-size:11px;line-height:1.6;color:#e8e0f6;margin:8px 0 0;max-width:760px}.game-grid{display:grid;grid-template-columns:1fr 300px;gap:12px}.mission-list{display:grid;gap:8px}.mission{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}.mission b{font-size:11px}.mission p{font-size:9px;color:var(--muted);margin:4px 0 0;line-height:1.45}.reward{background:var(--violet-soft);border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.reward strong{display:block;font-size:17px}.progress{height:8px;border-radius:99px;background:#ddd5f2;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;width:0;background:var(--violet)}.reward button{border:0;border-radius:9px;padding:10px;background:#6046a3;color:#fff;font-size:10px;font-weight:850}.reward button:disabled{opacity:.5;cursor:not-allowed}.note{font-size:9px;color:#806c9f;line-height:1.5}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.source{border:1px solid var(--line);border-radius:12px;padding:11px}.source b{font-size:11px}.source p{font-size:9px;color:var(--muted);line-height:1.5;margin:5px 0 0}.source .state{display:inline-block;margin-top:8px;font-size:8px;font-weight:900;border-radius:999px;padding:5px 7px;background:var(--amber-soft);color:#80571b}.source .state.ok{background:var(--mint);color:var(--green-dark)}footer{display:flex;justify-content:space-between;gap:12px;color:#809093;font-size:9px;line-height:1.5;padding:17px 3px 4px}.map-fallback{height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#50666b;background:linear-gradient(135deg,#e7efe9,#dcebe2)}.map-fallback strong{font-size:17px}.map-fallback p{max-width:420px;font-size:11px;line-height:1.6}
-/* Leaflet / clusters */
-.cluster-icon{border:2px solid #fff;border-radius:50%;background:#167b62;color:#fff;box-shadow:0 2px 8px #173d332b;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}.device-marker{width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #18342b70}.mission-marker{width:25px;height:25px;border:2px solid white;border-radius:50%;background:#7957bd;color:#fff;display:grid;place-items:center;font-weight:950;box-shadow:0 2px 8px #2225}.leaflet-popup-content{font-family:inherit;font-size:11px;line-height:1.55}.leaflet-control-attribution{font-size:9px!important}
-@media(max-width:980px){.grid-main{grid-template-columns:1fr}.left{grid-template-columns:repeat(2,minmax(0,1fr))}.left .card:first-child{grid-row:span 2}.game-grid{grid-template-columns:1fr 260px}}
-@media(max-width:650px){.wrap{padding:11px}.top{align-items:flex-start}.brand h1{font-size:18px}.top-right{max-width:155px}.pill{font-size:8px;padding:7px 8px}.hero{padding:21px 18px;border-radius:17px}.hero h2{font-size:28px}.hero p{font-size:11px}.story{align-items:flex-start}.story-mark{display:none}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{padding:10px 5px;font-size:9px}.left{grid-template-columns:1fr}.left .card:first-child{grid-row:auto}#map{height:390px}.map-head{align-items:flex-start}.scenarios{grid-template-columns:1fr}.scenario{display:grid;grid-template-columns:1fr auto}.scenario-price{grid-column:1;margin:4px 0}.scenario-meta{grid-column:2;grid-row:2/4;text-align:right;align-self:center}.scenario-device,.scenario-reason{grid-column:1/-1}.devices{grid-template-columns:1fr}.hourly{height:100px;gap:1px}.hour small{font-size:7px}.metrics{grid-template-columns:1fr}.game-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr}.map-foot{font-size:8px}footer{display:block}}
+/* ===== Токены и база ===== */
+:root{--ink:#172f35;--muted:#62767a;--line:#e1e9e5;--paper:#f3f7f4;--green:#167b62;--green-dark:#105c4a;--mint:#e2f2eb;--lime:#d4f27b;--violet-soft:#f1edfb;--amber-soft:#fff5e3;--blue-soft:#eaf3f8;--shadow:0 12px 32px rgba(20,50,48,.07);--tap:32px;--tabbar:0px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);overflow-wrap:break-word}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9ed5bd;outline-offset:2px}
+h1,h2,h3,h4{text-wrap:balance}
+.wrap{display:flex;flex-direction:column;max-width:1500px;margin:auto;padding:20px max(20px,env(safe-area-inset-right)) calc(20px + var(--tabbar)) max(20px,env(safe-area-inset-left))}
+.wrap>*{min-width:0}
 
-/* Финальная версия: открытые числовые поля, спокойная карта и тематические слои */
-.input-unit{display:flex;align-items:center;gap:8px;width:100%;border:1px solid #dfe7e3;border-radius:11px;background:#fbfcfb;padding:3px 11px}
+/* ===== Шапка, обложка, навигация ===== */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{width:48px;height:48px;flex:none}
+.brand h1{margin:0;font-size:20px;letter-spacing:-.05em}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:flex;gap:6px;align-items:center;min-height:var(--tap);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:850;letter-spacing:.04em;border:1px solid var(--line);background:#fff;color:#5e7074}
+.pill select{border:0;background:transparent;color:inherit;font-weight:850;min-height:calc(var(--tap) - 10px)}
+.pill.demo{background:var(--amber-soft);border-color:#f0dfbd;color:#885c1c}
+.hero{background:linear-gradient(112deg,#102b2b 0%,#1d5147 72%,#377b60 130%);color:#fff;padding:27px 28px;border-radius:22px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-170px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow,.kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--green);margin:0 0 8px}
+.hero .eyebrow{color:var(--lime)}
+.hero h2{font-size:clamp(22px,3vw,39px);line-height:1.08;letter-spacing:-.045em;max-width:770px;margin:0}
+.hero p:not(.eyebrow){margin:12px 0 0;color:#dcebe5;max-width:740px;font-size:14px;line-height:1.6}
+.hero-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.hero-chips span{border:1px solid #ffffff2a;background:#ffffff10;color:#e5f2eb;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:750}
+.story{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 16px;margin-bottom:16px}
+.story strong{font-size:13px}
+.story p{font-size:12px;line-height:1.55;color:var(--muted);margin:4px 0 0}
+.story-mark{white-space:nowrap;background:var(--violet-soft);color:#5d439d;padding:9px 11px;border-radius:10px;font-size:11px;font-weight:900}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.nav button{min-height:var(--tap);border:1px solid var(--line);background:#fff;color:#5e7274;border-radius:11px;padding:8px 16px;font-size:12px;font-weight:850}
+.nav button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.view{display:none}
+.view.active{display:block}
+
+/* ===== Сетка и карточки ===== */
+.grid-main{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:15px;align-items:start}
+.left,.right{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.card,.map-card,.result-card,.forecast-card,.game-card,.source-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0;scroll-margin:8px}
+.card,.source-card{padding:17px}
+.result-card,.forecast-card,.game-card{padding:16px}
+.card h3,.source-card h3{margin:0 0 13px;font-size:17px;letter-spacing:-.03em}
+.sectionhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 10px;align-items:flex-start;margin-bottom:12px}
+.sectionhead>div{flex:1 1 220px;min-width:0}
+.sectionhead h3{margin:0;font-size:16px}
+.sectionhead p:not(.kicker){margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.count{background:var(--mint);color:var(--green-dark);border-radius:999px;padding:7px 10px;font-size:11px;font-weight:900}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+/* ===== Формы и кнопки ===== */
+.field{margin-bottom:12px}
+.field label,.labelrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;align-items:center;font-size:12px;font-weight:800;color:#43595e;margin-bottom:7px}
+.field input[type=text],.field select{width:100%;min-height:calc(var(--tap) + 6px);padding:8px 11px;border:1px solid #dfe7e3;border-radius:10px;background:#fbfcfb;color:var(--ink);font-size:14px;text-overflow:ellipsis}
+.field input[type=range]{width:100%;height:var(--tap);accent-color:var(--green);margin:0}
+.coordinate{font-size:11px;color:#7b8a8e;font-weight:500;font-variant-numeric:tabular-nums}
+.input-unit{display:flex;align-items:center;gap:8px;width:100%;border:1px solid #dfe7e3;border-radius:11px;background:#fbfcfb;padding:0 11px}
 .input-unit:focus-within{border-color:#85bba7;box-shadow:0 0 0 3px #167b6213}
-.input-unit input[type=number]{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;padding:8px 0!important;color:var(--ink);font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
-.input-unit span{flex:none;color:#718184;font-size:10px;font-weight:800}
-.area-info{margin-top:8px;border:1px solid #d9eae1;border-radius:10px;background:#f2faf5;color:#426459;padding:9px 10px;font-size:10px;line-height:1.5}
+.input-unit input{width:100%;min-width:0;min-height:calc(var(--tap) + 8px);border:0;outline:0;background:transparent;padding:8px 0;color:var(--ink);font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}
+.input-unit span{flex:none;color:#718184;font-size:11px;font-weight:800}
+.rowbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini,.preset{min-height:var(--tap);border:1px solid #dfe7e3;background:#fff;color:#4f6367;font-size:11px;font-weight:750;padding:6px 11px;border-radius:9px}
+.preset{border-radius:999px}
+.mini.active{border-color:#85bba7;background:var(--mint);color:var(--green-dark)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.range{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#607477;font-weight:750}
+.range strong{color:var(--ink)}
+.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#eef3f0;padding:4px;border-radius:12px;gap:3px}
+.segments button{min-height:var(--tap);border:0;border-radius:9px;background:transparent;color:#5d6e71;padding:4px;font-size:12px;font-weight:850}
+.segments button.active{background:#fff;color:var(--green-dark);box-shadow:0 2px 6px #173a3012}
+.primary,.secondary{width:100%;min-height:calc(var(--tap) + 8px);border-radius:11px;font-weight:900;padding:10px 14px}
+.primary{border:0;background:var(--green);color:#fff;font-size:14px;box-shadow:0 5px 13px #167b6224}
+.primary:hover{background:var(--green-dark)}
+.secondary{border:1px solid #dfe7e3;background:#fff;color:var(--ink);font-size:12px}
+.secondary:disabled{opacity:.5}
+.hint{font-size:11px;color:#74858a;line-height:1.5;margin:9px 0 0}
+.area-info,.status,.callout{border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5}
+.area-info{margin-top:8px;border:1px solid #d9eae1;background:#f2faf5;color:#426459}
 .area-info.warn{border-color:#f0dfc0;background:var(--amber-soft);color:#805b20}
 .area-info.loading{background:#f2f6f8;border-color:#dbe5e9;color:#526c77}
-.map-osm-label{padding:7px 10px;border:1px solid #dfe7e3;border-radius:9px;background:#f7faf8;color:#50666b;font-size:9px;font-weight:850;white-space:nowrap}
-.forecast-heat-canvas{position:absolute;left:0;top:0;pointer-events:none}
-.heat-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:9px;color:#61747a}
-.heat-gradient{display:inline-block;width:110px;height:9px;border-radius:99px;background:linear-gradient(90deg,#f6c85f,#ed8a38,#ae2638);border:1px solid #ffffff;box-shadow:0 0 0 1px #dce5df}
-.heat-gradient.price{background:linear-gradient(90deg,#49369c,#9b46b6,#df3977)}
-.game-card-new{overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fbf9ff 100%);border-color:#e5def9}
-.game-hero-new{position:relative;overflow:hidden;padding:22px;border-radius:17px;background:linear-gradient(125deg,#241a52 0%,#5746a4 58%,#9478d5 120%);color:#fff;margin-bottom:15px;box-shadow:0 10px 24px #5946a32b}
-.game-hero-new .eyebrow{color:#d9f58b}.game-hero-new h3{font-size:clamp(20px,2.4vw,27px);line-height:1.08;letter-spacing:-.04em;margin:0;max-width:620px}.game-hero-new p:not(.eyebrow){color:#e6e1fa;max-width:730px;font-size:11px;line-height:1.6;margin:10px 0 0}
-.game-sparkle{position:absolute;right:26px;top:15px;font-size:72px;color:#e3f88a;opacity:.8;transform:rotate(12deg);text-shadow:0 7px 20px #1112;pointer-events:none}
-.game-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.game-badges span{background:#ffffff18;border:1px solid #ffffff2d;border-radius:99px;padding:7px 10px;color:#fff;font-size:9px;font-weight:850}
-.game-grid-new{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:13px}
-.reward-new{border-radius:17px;background:linear-gradient(160deg,#172e3b 0%,#294d5a 100%);color:#fff;padding:17px;box-shadow:0 8px 22px #172e3b24;display:flex;flex-direction:column;gap:9px}
-.reward-illustration{width:53px;height:53px;display:grid;place-items:center;border-radius:16px;background:#ffffff16;font-size:27px}
-.reward-new strong{font-size:19px;line-height:1.12;letter-spacing:-.04em;display:block}.reward-copy{font-size:10px;line-height:1.55;color:#d4e2e4;margin:0}
-.free-ride-status{border:1px solid #ffffff24;background:#ffffff10;border-radius:11px;padding:9px 10px;color:#e3ece8;font-size:10px;line-height:1.5}
-.reward-new button{width:100%;border:0;border-radius:10px;background:#d4f27b;color:#21382b;padding:11px 12px;font-size:10px;font-weight:950;transition:transform .15s,filter .15s}
-.reward-new button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.03)}.reward-new button:disabled{opacity:.42;cursor:not-allowed}
-.reward-new button.reward-secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff30}
-.game-ride-summary{font-size:10px;line-height:1.55;color:#d9e6e4;border-top:1px solid #ffffff24;padding-top:9px;min-height:42px}
-.game-mission{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e8e2f6;border-radius:13px;padding:11px 12px;background:#fff;margin-bottom:7px;transition:transform .15s,box-shadow .15s}
-.game-mission:hover{transform:translateY(-1px);box-shadow:0 6px 15px #5946a311}.game-mission b{font-size:10px}.game-mission small{display:block;color:#807a93;font-size:9px;line-height:1.45;margin-top:4px}
-.game-mission button{flex:none;border:0;background:#eeeaff;color:#5744a0;border-radius:9px;padding:8px 10px;font-size:9px;font-weight:900}.game-mission button:disabled{opacity:.5}
-.mission-disclaimer{margin-top:5px;color:#c3d0d1;font-size:8px;line-height:1.55}
-.route-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:#63757b;font-size:9px}.route-line{width:19px;height:4px;border-radius:4px;display:inline-block;margin-right:4px}
-.game-grid-new{grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:14px}
-.reward-new{align-self:start;height:max-content;min-height:0;position:sticky;top:14px}
-.reward-new .reward-illustration{width:44px;height:44px;font-size:23px}
-.reward-new strong{font-size:17px}
-.reward-new .reward-copy{font-size:9px}
-.reward-new .game-ride-summary{min-height:0}
-@media(max-width:980px){.game-grid-new{grid-template-columns:minmax(0,1fr) 260px}}
-@media(max-width:680px){.input-unit input[type=number]{font-size:16px}.game-hero-new{padding:18px}.game-sparkle{font-size:48px;right:14px}.game-grid-new{grid-template-columns:1fr}.reward-new{position:static;min-height:0;height:max-content}.map-osm-label{font-size:8px;padding:6px 7px}.area-info{font-size:9px}}
+.status{margin-top:9px;background:#f2f6f3;color:#56696d}
+.status.warn{background:var(--amber-soft);color:#845b20}
+.status.good{background:var(--mint);color:var(--green-dark)}
+.callout{margin-top:11px;background:var(--blue-soft);color:#3f6578}
+.callout.warn{background:var(--amber-soft);color:#835a1d}
 
+/* ===== Карта ===== */
+.map-card{overflow:hidden}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.map-head>div:first-child{min-width:0}
+.map-head strong{font-size:13px}
+.map-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+.map-actions{display:flex;gap:6px;flex:none}
+.map-osm-label{padding:7px 10px;border:1px solid #dfe7e3;border-radius:9px;background:#f7faf8;color:#50666b;font-size:11px;font-weight:850;white-space:nowrap}
+.map-expand{display:none;min-height:var(--tap);border:1px solid #dfe7e3;border-radius:9px;background:#fff;color:var(--ink);padding:4px 12px;font-size:12px;font-weight:850}
+.map-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--ink);color:#fff;font-size:13px;font-weight:750;line-height:1.35}
+.map-pick[hidden]{display:none}
+.map-pick button{flex:none;min-height:var(--tap);border:1px solid #ffffff55;border-radius:9px;background:transparent;color:#fff;padding:4px 12px}
+#map{width:100%;height:clamp(420px,62vh,620px);background:#e6eeea;isolation:isolate}
+#map.picking{cursor:crosshair}
+#map.picking .leaflet-marker-icon{pointer-events:none}
+.map-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;border-top:1px solid var(--line);font-size:11px;color:#6d7d80}
+.legend,.route-legend{display:flex;gap:6px 11px;flex-wrap:wrap}
+.route-legend{margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.route-line{width:19px;height:4px;border-radius:4px;display:inline-block;margin-right:4px;vertical-align:middle}
+.map-fallback{height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#50666b;background:linear-gradient(135deg,#e7efe9,#dcebe2)}
+.map-fallback strong{font-size:17px}
+.map-fallback p{max-width:420px;font-size:12px;line-height:1.6}
+.cluster-icon{border:2px solid #fff;border-radius:50%;background:#167b62;color:#fff;box-shadow:0 2px 8px #173d332b;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums}
+.mission-marker{width:27px;height:27px;border:2px solid #fff;border-radius:50%;background:#7957bd;color:#fff;display:grid;place-items:center;font-weight:950;box-shadow:0 2px 8px #2225}
+.leaflet-popup-content{font-family:inherit;font-size:13px;line-height:1.55}
+.map-btn{width:100%;min-height:var(--tap);margin-top:8px;border:0;border-radius:9px;background:#6046a3;color:#fff;font-weight:850}
+.leaflet-control-attribution{font-size:10px!important}
+.forecast-heat-canvas{position:absolute;left:0;top:0;pointer-events:none}
+
+/* ===== Результаты ===== */
+.scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scenario{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;min-width:0;cursor:pointer;position:relative}
+.scenario.active{border:2px solid var(--green);padding:11px;background:#fbfefc}
+.scenario-title{font-size:11px;color:#6b7a7d;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.scenario-price{font-size:24px;font-weight:950;letter-spacing:-.05em;margin:7px 0 3px}
+.scenario-meta{font-size:11px;color:#5d6f72;line-height:1.5}
+.scenario-device{font-size:12px;font-weight:850;margin-top:8px}
+.scenario-reason{font-size:11px;color:#6f7d80;line-height:1.45;margin-top:5px}
+.selected-tag{position:absolute;right:8px;top:8px;border-radius:999px;background:var(--mint);color:var(--green-dark);font-size:10px;font-weight:900;padding:3px 7px}
+.stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.stat{background:#f1f5f3;border-radius:9px;padding:8px 10px;color:#5f7275;font-size:11px}
+.stat strong{color:var(--ink);margin-left:3px}
+.device-area{margin-top:14px}
+.device-area h4{font-size:13px;margin:0 0 8px}
+.devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:7px}
+.device{border:1px solid var(--line);border-radius:11px;padding:10px;text-align:left;background:#fff;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0;font-size:12px}
+.device.selected{border-color:#82b99f;background:#fbfefc}
+.device b{font-size:12px}
+.device small{display:block;color:#6d7e80;font-size:11px;line-height:1.45;margin-top:3px}
+.device strong{white-space:nowrap;font-size:12px}
+
+/* ===== Прогноз ===== */
+.hourly{display:flex;align-items:stretch;gap:3px;height:130px;margin:12px 0 6px}
+.hour{border:0;background:transparent;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-radius:6px;padding:2px 0}
+.hour:hover{background:#f2f7f4}
+.hour .bar{width:100%;min-height:3px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#8bcba9,#167b62)}
+.hour.active .bar{background:linear-gradient(180deg,#eac16e,#b87922)}
+.hour small{font-size:10px;min-height:13px;color:#677679;white-space:nowrap}
+.hour.active small{font-weight:900;color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.metric{border:1px solid var(--line);border-radius:11px;padding:10px}
+.metric strong{display:block;font-size:18px;letter-spacing:-.04em}
+.metric span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:800}
+.heat-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:#4f6469}
+.heat-gradient{display:inline-block;width:110px;height:9px;border-radius:99px;background:linear-gradient(90deg,#f6c85f,#ed8a38,#ae2638);border:1px solid #fff;box-shadow:0 0 0 1px #dce5df}
+.heat-gradient.price{background:linear-gradient(90deg,#49369c,#9b46b6,#df3977)}
+
+/* ===== Игра ===== */
+.game-card-new{overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fbf9ff 100%);border-color:#e5def9}
+.game-hero-new{position:relative;overflow:hidden;padding:22px;border-radius:14px;background:linear-gradient(125deg,#241a52 0%,#5746a4 58%,#9478d5 120%);color:#fff;margin-bottom:15px}
+.game-hero-new .eyebrow{color:#d9f58b;padding-right:56px}
+.game-hero-new h3{font-size:clamp(20px,2.4vw,27px);line-height:1.12;letter-spacing:-.035em;margin:0;max-width:620px}
+.game-hero-new p:not(.eyebrow){color:#e6e1fa;max-width:730px;font-size:13px;line-height:1.55;margin:10px 0 0}
+.game-sparkle{position:absolute;right:26px;top:10px;font-size:64px;color:#e3f88a;opacity:.8;transform:rotate(12deg);pointer-events:none}
+.game-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.game-badges span{background:#ffffff18;border:1px solid #ffffff2d;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:850}
+#gameMapSlot{margin-bottom:13px}
+.game-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.game-grid>*{min-width:0}
+.game-mission{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e8e2f6;border-radius:13px;padding:11px 12px;background:#fff;margin-bottom:7px;scroll-margin:80px}
+.game-mission b{font-size:12px}
+.game-mission small{display:block;color:#6f6983;font-size:11px;line-height:1.45;margin-top:4px}
+.game-mission button{flex:none;min-height:var(--tap);border:0;background:#eeeaff;color:#5744a0;border-radius:9px;padding:6px 12px;font-size:11px;font-weight:900}
+.mission-list:not(.expanded) .game-mission:nth-child(n+7){display:none}
+.mission-more{width:100%;min-height:calc(var(--tap) + 6px);border:1px dashed #cfc4ee;border-radius:12px;background:transparent;color:#5744a0;font-size:12px;font-weight:850}
+.reward-new{position:sticky;top:14px;scroll-margin:8px;display:flex;flex-direction:column;gap:9px;border-radius:17px;background:linear-gradient(160deg,#172e3b 0%,#294d5a 100%);color:#fff;padding:17px}
+.reward-new .kicker{margin:0;color:#c8f36b}
+.reward-illustration{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#ffffff16;font-size:23px}
+.reward-new strong{font-size:17px;line-height:1.2}
+.reward-copy{font-size:12px;line-height:1.55;color:#d4e2e4;margin:0}
+.free-ride-status{border:1px solid #ffffff24;background:#ffffff10;border-radius:11px;padding:9px 10px;font-size:12px;line-height:1.5}
+.reward-new button{width:100%;min-height:calc(var(--tap) + 8px);border:0;border-radius:10px;background:var(--lime);color:#21382b;padding:9px 12px;font-size:12px;font-weight:950}
+.reward-new button.reward-secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff30}
+.reward-new button:disabled{opacity:.42}
+.game-ride-summary{font-size:12px;line-height:1.55;color:#d9e6e4;border-top:1px solid #ffffff24;padding-top:9px}
+.mission-disclaimer{color:#b9c8ca;font-size:10px;line-height:1.55}
+
+/* ===== Источники, подвал, уведомления ===== */
+.source-card{margin-top:15px}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.source{border:1px solid var(--line);border-radius:12px;padding:11px}
+.source b{font-size:12px}
+.source p{font-size:11px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.source .state{display:inline-block;margin-top:8px;font-size:10px;font-weight:900;border-radius:999px;padding:4px 7px;background:var(--amber-soft);color:#80571b}
+.source .state.ok{background:var(--mint);color:var(--green-dark)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;color:#738386;font-size:11px;line-height:1.5;padding:17px 3px 4px}
+.toast{position:fixed;z-index:3000;left:50%;transform:translateX(-50%);bottom:calc(var(--tabbar) + 12px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 10px 30px #0004}
+.toast[hidden]{display:none}
+
+/* ===== Планшет и узкий ноутбук ===== */
+@media(max-width:999px){
+  .grid-main{grid-template-columns:minmax(270px,300px) minmax(0,1fr);gap:12px}
+  .scenarios{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+  .game-grid{grid-template-columns:minmax(0,1fr) 270px}
+}
+
+/* ===== Палец вместо мыши: крупные цели, без зума на iOS ===== */
+@media(pointer:coarse){
+  :root{--tap:44px}
+  .field input[type=text],.field select,.pill select,.input-unit input{font-size:16px}
+  .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
+  .leaflet-popup-close-button{width:36px!important;height:36px!important;line-height:36px!important;font-size:22px!important}
+}
+
+/* ===== Телефон ===== */
+@media(max-width:699px){
+  .left,.right{display:contents}
+  .grid-main{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .left>.card:first-child{order:1}
+  #tripMapSlot,#forecastMapSlot{order:2}
+  .left>.card:nth-child(2){order:3}
+  .result-card,.forecast-card{order:4}
+  .presets{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+  .preset{flex:none}
+  .rowbtn .mini{flex:1 1 auto}
+  .scenarios,.game-grid,.source-grid{grid-template-columns:minmax(0,1fr)}
+  .scenario{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+  .scenario-title,.scenario-price{grid-column:1}
+  .scenario-meta{grid-column:2;grid-row:1/3;text-align:right;align-self:end;padding-top:20px}
+  .scenario-device,.scenario-reason{grid-column:1/-1}
+  .reward-new{position:static;order:-1}
+  .reward-new .reward-illustration,.reward-new .reward-copy{display:none}
+  .hourly{height:110px;gap:1px}
+}
+
+/* ===== Телефон в любой ориентации (то же условие — в COMPACT в скрипте) ===== */
+@media(max-width:699px),(max-height:500px) and (pointer:coarse){
+  :root{--tabbar:66px}
+  .wrap{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(var(--tabbar) + 12px + env(safe-area-inset-bottom))}
+  .story{order:1;margin:12px 0 0;align-items:flex-start}
+  .source-card{order:2;margin-top:12px}
+  footer{order:3}
+  .story-mark{display:none}
+  .top{gap:8px;margin-bottom:10px}
+  .brand{gap:8px}
+  .logo{width:38px;height:38px}
+  .brand h1{font-size:17px;white-space:nowrap}
+  .brand p,.top-right>span.pill,.pill-label{display:none}
+  .top-right{flex-wrap:nowrap;gap:6px}
+  .pill{padding:0 6px}
+  .hero{padding:14px 16px;border-radius:16px;margin-bottom:10px}
+  .hero .eyebrow,.hero p:not(.eyebrow),.hero-chips{display:none}
+  .hero h2{font-size:clamp(19px,5.8vw,24px)}
+  .hero h2 br{display:none}
+  .nav{position:fixed;z-index:1500;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#fffffff2;border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .nav button{min-height:48px;padding:4px;border-color:transparent;line-height:1.2}
+  .card,.source-card,.result-card,.forecast-card,.game-card{padding:14px;border-radius:15px}
+  .map-card{border-radius:15px}
+  .map-osm-label,.map-foot>span{display:none}
+  .map-expand{display:block}
+  #map{height:clamp(260px,56vh,460px);height:clamp(260px,56svh,460px)}
+  .game-hero-new{padding:15px}
+  .game-hero-new p:not(.eyebrow),.game-badges{display:none}
+  .game-sparkle{font-size:40px;right:12px}
+  .map-card.is-full{position:fixed;inset:0;z-index:2000;border:0;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .map-card.is-full #map{flex:1;height:auto;min-height:0}
+  .map-card.is-full .map-foot{display:none}
+  body.map-open{overflow:hidden}
+}
+@media(max-width:359px){
+  .brand h1{font-size:15px}
+  .logo{display:none}
+  .metrics{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.nav,.toast,.map-expand{display:none}}
 </style>
 </head>
 <body>
@@ -730,9 +961,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Логотип СИМ:БАЛАНС"><rect x="2" y="2" width="60" height="60" rx="19" fill="#102b2b"/><path d="M13 39c7-17 14-17 21 0s14 17 17 0" fill="none" stroke="#d4f27b" stroke-width="4.5" stroke-linecap="round"/><circle cx="18" cy="42" r="4" fill="#fff"/><circle cx="48" cy="42" r="4" fill="#fff"/><path d="M22 18h20" stroke="#d4f27b" stroke-width="3" stroke-linecap="round"/></svg>
     <div><h1>СИМ:БАЛАНС</h1><p>городская микромобильность · Москва</p></div>
   </div>
-  <div class="top-right"><label class="pill" style="display:flex;gap:6px;align-items:center">Расстояние <select id="distanceUnit" style="border:0;background:transparent;color:inherit;font-weight:850;font-size:10px"><option value="km">км</option><option value="mi">мили</option></select></label><label class="pill" style="display:flex;gap:6px;align-items:center">Скорость <select id="speedUnit" style="border:0;background:transparent;color:inherit;font-weight:850;font-size:10px"><option value="kmh">км/ч</option><option value="mph">миль/ч</option></select></label><span class="pill demo">УЧЕБНЫЙ ПРОТОТИП</span><span class="pill">СИНТЕТИЧЕСКИЕ ДАННЫЕ</span></div>
+  <div class="top-right"><label class="pill"><span class="pill-label">Расстояние</span><select id="distanceUnit" aria-label="Расстояние"><option value="km">км</option><option value="mi">мили</option></select></label><label class="pill"><span class="pill-label">Скорость</span><select id="speedUnit" aria-label="Скорость"><option value="kmh">км/ч</option><option value="mph">миль/ч</option></select></label><span class="pill demo">УЧЕБНЫЙ ПРОТОТИП</span><span class="pill">СИНТЕТИЧЕСКИЕ ДАННЫЕ</span></div>
 </header>
-<section class="hero"><div class="hero-content"><p class="eyebrow">Поменять типичное · выбрать осознанно</p><h2>Не просто доехать.<br>Найти свой баланс в городе.</h2><p>Сравнивай стоимость, время в пути и заряд аккумулятора, изучай доступность СИМ в пешей доступности и выбирай момент поездки. А ещё помогай городу замечать потерявшиеся устройства.</p><div class="hero-chips"><span>Цена + время + заряд</span><span>Пешеходные изохроны</span><span>Прогноз спроса</span><span>Городской следопыт</span></div></div></section>
+<section class="hero"><div class="hero-content"><p class="eyebrow">Поменять типичное · выбрать осознанно</p><h2>Не просто доехать. <br>Найти свой баланс в городе.</h2><p>Сравнивай стоимость, время в пути и заряд аккумулятора, изучай доступность СИМ в пешей доступности и выбирай момент поездки. А ещё помогай городу замечать потерявшиеся устройства.</p><div class="hero-chips"><span>Цена + время + заряд</span><span>Пешеходные изохроны</span><span>Прогноз спроса</span><span>Городской следопыт</span></div></div></section>
 <section class="story"><div><strong>История бренда — «Поменять типичное»</strong><p>Обычно горожанин выбирает ближайший самокат и узнаёт цену уже перед поездкой. СИМ:БАЛАНС предлагает изменить привычный сценарий: сначала сравнить альтернативы, затем выбрать транспорт, который подходит именно этой поездке, и по пути помочь поддерживать порядок в городской среде.</p></div><div class="story-mark">МЕНЯЙ МАРШРУТ · МЕНЯЙ ГОРОД</div></section>
 <nav class="nav" aria-label="Разделы приложения"><button class="active" data-tab="trip">Поездка</button><button data-tab="forecast">Спрос и тарифы</button><button data-tab="game">Начать игру</button></nav>
 
@@ -741,8 +972,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <aside class="left">
     <section class="card">
       <p class="kicker">01 / Маршрут</p><h3>Куда направляемся?</h3>
-      <div class="field"><label for="startName">Точка отправления <span class="coordinate" id="startCoord">55.7514, 37.6176</span></label><input id="startName" type="text" value="Красная площадь" readonly title="Выберите точку отправления на карте"><div class="rowbtn"><button class="mini active" id="pickStart">Указать отправление на карте</button><button class="mini" id="resetStart">Вернуть пример</button></div></div>
-      <div class="field"><label for="endName">Точка назначения <span class="coordinate" id="endCoord">55.7312, 37.6030</span></label><input id="endName" type="text" value="Парк Горького" readonly title="Выберите точку назначения на карте"><div class="rowbtn"><button class="mini" id="pickEnd">Указать назначение на карте</button><button class="mini" id="resetEnd">Вернуть пример</button></div></div>
+      <div class="field"><label for="startName">Точка отправления <span class="coordinate" id="startCoord">55.7514, 37.6176</span></label><input id="startName" type="text" value="Красная площадь" readonly title="Выберите точку отправления на карте"><div class="rowbtn"><button class="mini active" id="pickStart">Указать на карте</button><button class="mini" id="resetStart">Вернуть пример</button></div></div>
+      <div class="field"><label for="endName">Точка назначения <span class="coordinate" id="endCoord">55.7312, 37.6030</span></label><input id="endName" type="text" value="Парк Горького" readonly title="Выберите точку назначения на карте"><div class="rowbtn"><button class="mini" id="pickEnd">Указать на карте</button><button class="mini" id="resetEnd">Вернуть пример</button></div></div>
       <div class="presets"><button class="preset" data-preset="one">Красная площадь → Парк Горького</button><button class="preset" data-preset="two">Белорусская → Зарядье</button><button class="preset" data-preset="three">Курская → Патриаршие пруды</button><button class="preset" data-preset="four">Арбат → Третьяковская</button></div>
       <div class="divider"></div><p class="kicker">02 / Пешеходная доступность</p>
       <div class="field"><label for="walkMinutes">Сколько минут готовы идти до СИМ?</label><div class="input-unit"><input id="walkMinutes" type="number" min="1" max="60" step="1" value="" placeholder="Например, 10" inputmode="numeric" aria-describedby="areaInfo"><span>минут</span></div><div class="area-info" id="areaInfo" aria-live="polite">После выбора отправления построим пешеходную изохрону и покажем только СИМ внутри неё.</div></div>
@@ -759,7 +990,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </aside>
   <div class="right">
         <div id="tripMapSlot"></div>
-    <section class="map-card" id="sharedMapCard"><div class="map-head"><div><strong>Карта городской микромобильности</strong><div style="font-size:9px;color:var(--muted);margin-top:3px" id="mapSubtitle">Москва · весь синтетический парк устройств</div></div><div class="map-actions"><span class="map-osm-label">OpenStreetMap</span></div></div><div id="map"><div class="map-fallback"><div><strong>Загружается карта Москвы…</strong><p>Картографическая библиотека встроена в страницу. Для подложки требуется доступ к tile.openstreetmap.org.</p></div></div></div><div class="map-foot"><div><div class="legend"><span><i class="dot" style="background:#167b62"></i>Электросамокаты</span><span><i class="dot" style="background:#34739a"></i>Электровелосипеды</span><span><i class="dot" style="background:#7957bd"></i>Игровые находки</span></div><div class="route-legend"><span><i class="route-line" style="background:#8057c8"></i>Пеший подход</span><span><i class="route-line" style="background:#137a5e"></i>Маршрут на СИМ</span></div></div><span>© OpenStreetMap contributors</span></div></section>
+    <section class="map-card" id="sharedMapCard"><div class="map-head"><div><strong>Карта городской микромобильности</strong><div class="map-subtitle" id="mapSubtitle">Москва · весь синтетический парк устройств</div></div><div class="map-actions"><span class="map-osm-label">OpenStreetMap</span><button type="button" class="map-expand" id="mapExpand" aria-pressed="false">Развернуть</button></div></div><div class="map-pick" id="mapPick" hidden><span id="mapPickText"></span><button type="button" id="mapPickCancel">Отмена</button></div><div id="map"><div class="map-fallback"><div><strong>Загружается карта Москвы…</strong><p>Картографическая библиотека встроена в страницу. Для подложки требуется доступ к tile.openstreetmap.org.</p></div></div></div><div class="map-foot"><div><div class="legend"><span><i class="dot" style="background:#167b62"></i>Электросамокаты</span><span><i class="dot" style="background:#34739a"></i>Электровелосипеды</span><span><i class="dot" style="background:#7957bd"></i>Игровые находки</span></div><div class="route-legend"><span><i class="route-line" style="background:#8057c8"></i>Пеший подход</span><span><i class="route-line" style="background:#137a5e"></i>Маршрут на СИМ</span></div></div><span>© OpenStreetMap contributors</span></div></section>
     <section class="result-card"><div class="sectionhead"><div><p class="kicker">04 / Сценарный анализ</p><h3>Три варианта поездки</h3><p id="routeLabel">Красная площадь → Парк Горького</p></div><span class="count" id="candidateCount">— устройств</span></div><div class="scenarios" id="scenarioGrid"><div class="scenario"><div class="scenario-title">Экономный</div><div class="scenario-price">—</div><div class="scenario-meta">Рассчитайте маршрут</div></div><div class="scenario"><div class="scenario-title">Сбалансированный</div><div class="scenario-price">—</div><div class="scenario-meta">Рассчитайте маршрут</div></div><div class="scenario"><div class="scenario-title">Быстрый</div><div class="scenario-price">—</div><div class="scenario-meta">Рассчитайте маршрут</div></div></div><div class="stats" id="routeStats"><div class="stat">Длина маршрута <strong>—</strong></div><div class="stat">Время <strong>—</strong></div><div class="stat">Резерв заряда <strong>20%</strong></div></div><div class="device-area"><h4>Устройства внутри выбранной изохроны</h4><div class="devices" id="deviceList"><div class="device">Ожидает расчёта</div></div></div><div class="callout" id="recommendation">Укажи маршрут, построй изохрону и нажми «Рассчитать варианты поездки».</div><div class="status" id="routeStatus">Загружается демонстрационный парк СИМ.</div></section>
   </div>
 </div>
@@ -778,10 +1009,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <p>На игровой карте остаются только модельные устройства, расположенные в труднодоступных местах. Отметь одну находку, выбери любую точку назначения и получи демонстрационный билет на поездку по уличной сети.</p>
       <div class="game-badges"><span>🔎 Найди</span><span>📍 Отметь</span><span>🎟️ Поезжай бесплатно</span></div>
     </div>
-    <div id="gameMapSlot" style="margin-bottom:13px"></div>
+    <div id="gameMapSlot"></div>
     <div class="sectionhead"><div><h3>Игровые задания</h3><p>Отметь проблемно размещённое устройство. Каждая подтверждённая в демо-режиме находка открывает одну бесплатную поездку.</p></div><span class="count" id="gameScore">0 бесплатных поездок</span></div>
     <div class="game-grid game-grid-new">
-      <div class="mission-list" id="missionList"></div>
+      <div><div class="mission-list" id="missionList"></div><button type="button" class="mission-more" id="missionMore" aria-expanded="false">Показать все задания</button></div>
       <aside class="reward reward-new">
         <div class="reward-illustration">🎁</div>
         <p class="kicker" style="color:#c8f36b">НАГРАДА СРАЗУ</p>
@@ -799,6 +1030,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section class="source-card" style="margin-top:15px"><div class="sectionhead"><div><p class="kicker">Прозрачность модели</p><h3>Откуда берутся данные?</h3><p>Разделение реальных геоданных, модельных допущений и внешних сервисов.</p></div><span class="count">учебный прототип</span></div><div class="source-grid"><div class="source"><b>Демонстрационный парк</b><p>3 600 модельных СИМ; координаты, тарифы, уровень заряда и запас хода сгенерированы программно. Не являются предложениями операторов.</p><span class="state">СИНТЕТИКА</span></div><div class="source"><b>Картографическая основа</b><p>OpenStreetMap; для пеших изохрон и маршрутов используется публичный маршрутизатор Valhalla FOSSGIS при доступности.</p><span class="state ok">ВНЕШНИЕ ДАННЫЕ</span></div><div class="source"><b>Спрос и тарифные зоны</b><p>Синтетическая пространственно-временная модель. Зависимость спроса и цены — сценарное допущение, требующее калибровки.</p><span class="state">МОДЕЛЬ</span></div></div></section>
 <footer><span>СИМ:БАЛАНС · «Поменять типичное» — сравнивать варианты и помогать городской среде.</span><span>Учебная модель. Не связана с операторами аренды. © OpenStreetMap contributors.</span></footer>
+<div class="toast" id="toast" role="alert" hidden></div>
 </div>
 
 <script id="leaflet-js">
@@ -913,21 +1145,30 @@ function generateDevices(){const devices=[];for(let i=0;i<3600;i++){const p=pick
 // Игровые точки — устройства с низкой модельной близостью к насыщенным транспортным узлам.
 const ranked=devices.filter(d=>d.type==='scooter').map(d=>({...d,remoteness:Math.min(...HOTSPOTS.filter(p=>p.d>.65).map(p=>km(d,p)))})).sort((a,b)=>b.remoteness-a.remoteness);ranked.slice(0,42).forEach(x=>{const d=devices.find(y=>y.id===x.id);if(d)d.mission=true});return devices}
 state.devices=generateDevices();
-function setStatus(msg,warn=false,good=false){const el=$('routeStatus');if(!el)return;el.textContent=msg;el.className='status'+(warn?' warn':good?' good':'')}
+// Мобильные сценарии. Условие COMPACT совпадает с медиазапросом «Телефон в любой ориентации».
+const COMPACT=window.matchMedia('(max-width:699px),(max-height:500px) and (pointer:coarse)');
+const PICK_TEXT={start:'Коснитесь карты: точка отправления',end:'Коснитесь карты: точка назначения','game-destination':'Коснитесь карты: куда ехать бесплатно'};
+let pickReturnY=null,toastTimer=null;
+function scrollToEl(el,block='start'){if(el)el.scrollIntoView({behavior:'smooth',block})}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},4500)}
+function setMapFull(on){const card=$('sharedMapCard');if(card.classList.contains('is-full')===on)return;card.classList.toggle('is-full',on);document.body.classList.toggle('map-open',on);$('mapExpand').textContent=on?'Свернуть':'Развернуть';$('mapExpand').setAttribute('aria-pressed',String(on));if(map)map.invalidateSize({animate:false})}
+function showPicker(mode){$('toast').hidden=true;$('mapPickText').textContent=PICK_TEXT[mode];$('mapPick').hidden=false;$('map').classList.add('picking');if(map)map.closePopup();if(COMPACT.matches){if(pickReturnY===null)pickReturnY=window.scrollY;setMapFull(true)}else{if(map)map.invalidateSize();scrollToEl($('sharedMapCard'),'nearest')}}
+function endPicker(restore=true){state.clickMode=null;$('pickStart').classList.remove('active');$('pickEnd').classList.remove('active');$('mapPick').hidden=true;$('map').classList.remove('picking');setMapFull(false);if(map)map.invalidateSize();if(restore&&pickReturnY!==null)window.scrollTo({top:pickReturnY,behavior:'instant'});pickReturnY=null}
+function setStatus(msg,warn=false,good=false,quiet=false){const el=$('routeStatus');if(!el)return;if(warn&&!quiet&&COMPACT.matches)showToast(msg);el.textContent=msg;el.className='status'+(warn?' warn':good?' good':'')}
 function setCoord(prefix,p){$(prefix+'Coord').textContent=p.lat.toFixed(4)+', '+p.lng.toFixed(4)}
 function updateEndpointMarkers(){if(!map)return;if(startMarker)map.removeLayer(startMarker);if(endMarker)map.removeLayer(endMarker);startMarker=L.circleMarker([state.start.lat,state.start.lng],{radius:8,color:'#fff',weight:3,fillColor:'#166f55',fillOpacity:1}).addTo(map);endMarker=L.circleMarker([state.end.lat,state.end.lng],{radius:8,color:'#fff',weight:3,fillColor:'#b74c51',fillOpacity:1}).addTo(map)}
 function setPoint(which,p){state[which]={...p};$(which==='start'?'startName':'endName').value=p.name||'Точка на карте';setCoord(which,p);if(map)updateEndpointMarkers();if(which==='start'){state.areaToken++;state.iso=null;state.isoKind=state.walkFilterActive?'loading':'idle';if(isoLayer)isoLayer.clearLayers();if(routeLayer)routeLayer.clearLayers();state.selected=null;state.scenarios=null;scenarioResults={};routedCandidates=[];renderScenarioCards();updateAreaInfo();if(state.walkFilterActive)scheduleIsochrone(true);else renderClusters()}else{if(routeLayer)routeLayer.clearLayers();state.selected=null;scenarioResults={};routedCandidates=[];renderScenarioCards();if(state.mode==='game'&&state.clickMode!=='game-destination'){state.gameDestination=p}}}
-function setClickMode(mode){state.clickMode=mode;$('pickStart').classList.toggle('active',mode==='start');$('pickEnd').classList.toggle('active',mode==='end');setStatus(mode==='start'?'Нажми на карту, чтобы указать точку отправления.':mode==='end'?'Нажми на карту, чтобы указать пункт назначения.':'Выбери пункт назначения бесплатной поездки на карте.',false,true)}
+function setClickMode(mode){state.clickMode=mode;$('pickStart').classList.toggle('active',mode==='start');$('pickEnd').classList.toggle('active',mode==='end');showPicker(mode);setStatus(mode==='start'?'Нажми на карту, чтобы указать точку отправления.':mode==='end'?'Нажми на карту, чтобы указать пункт назначения.':'Выбери пункт назначения бесплатной поездки на карте.',false,true)}
 function validateNumber(id,min,max,defaultValue){const el=$(id);let v=Number(el.value);if(!Number.isFinite(v))v=defaultValue;v=clamp(v,min,max);el.value=String(v);return v}
 function walkLimit(){const el=$('walkMinutes');if(!el.value.trim())return 10;return validateNumber('walkMinutes',1,60,10)}function budgetLimit(){return validateNumber('budget',0,10000,180)}function tripTimeLimit(){return validateNumber('timeLimit',1,240,25)}
 // Map and single OSM tile source.
 function initMap(){if(!window.L){$('map').innerHTML='<div class="map-fallback"><div><strong>Не загрузилась библиотека карты</strong><p>Leaflet встроен в HTML, поэтому обновите браузер или проверьте целостность файла.</p></div></div>';setStatus('Библиотека карты не загрузилась.',true);return}
-$('map').innerHTML='';map=L.map('map',{center:[55.75,37.58],zoom:9.25,preferCanvas:true,zoomControl:true,scrollWheelZoom:true});
+$('map').innerHTML='';map=L.map('map',{center:[55.75,37.58],zoom:9.25,preferCanvas:true,renderer:L.canvas({tolerance:window.matchMedia('(pointer:coarse)').matches?10:0}),zoomControl:true,scrollWheelZoom:true});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',}).addTo(map).on('tileerror',()=>{setStatus('Не удалось загрузить часть тайлов OpenStreetMap. Проверьте подключение к tile.openstreetmap.org; остальные элементы карты остаются доступны.',true)});
 map.createPane('heatPane');map.getPane('heatPane').style.zIndex=350;map.createPane('isoPane');map.getPane('isoPane').style.zIndex=390;
-markerLayer=L.layerGroup().addTo(map);isoLayer=L.layerGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);gameRouteLayer=L.layerGroup();gameLayer=L.layerGroup();heatLayer=new CanvasHeatLayer('demand');priceLayer=new CanvasHeatLayer('price');
-map.fitBounds([[55.10,36.65],[56.08,38.20]],{padding:[16,16]});
-map.on('zoomend moveend',()=>{renderMapLayers()});map.on('click',async e=>{if(!state.clickMode)return;const p={lat:e.latlng.lat,lng:e.latlng.lng,name:'Точка на карте'};const mode=state.clickMode;state.clickMode=null;$('pickStart').classList.remove('active');$('pickEnd').classList.remove('active');if(mode==='start'||mode==='end'){setPoint(mode,p);setStatus(mode==='start'?'Отправление выбрано. Обновляем пешеходную изохрону…':'Назначение выбрано. Нажми «Рассчитать варианты поездки».',false,true)}else if(mode==='game-destination'){await setGameDestination(p)}});
+markerLayer=L.layerGroup().addTo(map);isoLayer=L.featureGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);gameRouteLayer=L.layerGroup();gameLayer=L.layerGroup();heatLayer=new CanvasHeatLayer('demand');priceLayer=new CanvasHeatLayer('price');
+if(COMPACT.matches)map.setView([55.75,37.6],10);else map.fitBounds([[55.10,36.65],[56.08,38.20]],{padding:[16,16]});
+map.on('zoomend',()=>{renderMapLayers()});map.on('click',async e=>{if(!state.clickMode)return;const p={lat:e.latlng.lat,lng:e.latlng.lng,name:'Точка на карте'};const mode=state.clickMode;endPicker();if(mode==='start'||mode==='end'){setPoint(mode,p);setStatus(mode==='start'?'Отправление выбрано. Обновляем пешеходную изохрону…':'Назначение выбрано. Нажми «Рассчитать варианты поездки».',false,true)}else if(mode==='game-destination'){await setGameDestination(p)}});
 updateEndpointMarkers();renderMapLayers();setStatus('Карта готова. Модельные устройства распределены вокруг транспортных узлов и городских центров в разных частях Москвы.',false,true)}
 function divIcon(html,size){return L.divIcon({className:'',html,iconSize:size,iconAnchor:[size[0]/2,size[1]/2]})}
 function devicePopup(d){return `<b>${d.type==='scooter'?'Электросамокат':'Электровелосипед'} ${d.id}</b><br>Модельная ставка: ${fmt(currentRate(d),1)} ₽/мин<br>Разблокировка: ${d.unlock} ₽<br>Заряд: ${d.battery}%<br>Остаточный пробег: ${fmt(d.range,1)} км<br><small>Синтетические данные</small>`}
@@ -946,7 +1187,7 @@ function drawIsochrone(){if(!isoLayer)return;isoLayer.clearLayers();if(state.iso
 async function requestIsochrone(fit=false){if(!map||!state.walkFilterActive)return;const mins=walkLimit(),key=`${state.start.lat.toFixed(5)}:${state.start.lng.toFixed(5)}:${mins}`,token=++state.areaToken;state.isoKind='loading';state.iso=null;drawIsochrone();updateAreaInfo();renderClusters();if(isoCache.has(key)){state.iso=isoCache.get(key);state.isoKind='network';drawIsochrone();updateAreaInfo();renderClusters();if(fit)map.fitBounds(isoLayer.getBounds(),{padding:[22,22],maxZoom:16});return}
 $('isochroneBtn').disabled=true;$('isochroneBtn').textContent='Строим изохрону…';try{const geo=await fetchIsochrone(state.start,mins);if(token!==state.areaToken)return;state.iso=geo;state.isoKind='network';isoCache.set(key,geo);if(isoCache.size>50)isoCache.delete(isoCache.keys().next().value);drawIsochrone();updateAreaInfo();renderClusters();if(fit&&isoLayer.getLayers().length)map.fitBounds(isoLayer.getBounds(),{padding:[22,22],maxZoom:16});setStatus(`Пешеходная изохрона ${mins} мин построена по уличной сети. Внутри ${visibleDevices().length} модельных СИМ.`,false,true)}catch(e){if(token!==state.areaToken)return;state.iso=null;state.isoKind='approx';drawIsochrone();updateAreaInfo();renderClusters();setStatus(`Не удалось получить сетевую изохрону (${e.message}). Используется только приблизительный радиус.`,true)}finally{if(token===state.areaToken){$('isochroneBtn').disabled=false;$('isochroneBtn').textContent='Обновить зону доступности'}}}
 function scheduleIsochrone(fit=false){clearTimeout(state.areaTimer);state.areaTimer=setTimeout(()=>requestIsochrone(fit),450)}
-function renderClusters(){if(!markerLayer||!map)return;markerLayer.clearLayers();const visible=visibleDevices(),z=map.getZoom();if(z<15){const cell=z<10.5?.055:z<12?.03:z<13?.016:z<14?.008:.0045,groups=new Map();visible.forEach(d=>{const k=Math.round(d.lat/cell)+':'+Math.round(d.lng/cell);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(d)});groups.forEach(arr=>{const lat=arr.reduce((s,d)=>s+d.lat,0)/arr.length,lng=arr.reduce((s,d)=>s+d.lng,0)/arr.length,size=arr.length>40?44:arr.length>15?38:32;const icon=divIcon(`<div class="cluster-icon" style="width:${size}px;height:${size}px" aria-label="${arr.length} устройств"><span>${arr.length}</span></div>`,[size,size]);L.marker([lat,lng],{icon,keyboard:true}).addTo(markerLayer).bindPopup(`<b>${arr.length} СИМ</b><br><small>Увеличьте масштаб, чтобы увидеть отдельные устройства.</small>`)});}else{visible.forEach(d=>{const col=d.type==='scooter'?'#167b62':'#34739a';L.circleMarker([d.lat,d.lng],{radius:5.5,weight:1.7,color:'#fff',fillColor:col,fillOpacity:.96}).addTo(markerLayer).bindPopup(devicePopup(d))})}}
+function renderClusters(){if(!markerLayer||!map)return;markerLayer.clearLayers();const visible=visibleDevices(),z=map.getZoom();if(z<15){const cell=(z<10.5?.055:z<12?.03:z<13?.016:z<14?.008:.0045)*(COMPACT.matches?1.5:1),groups=new Map();visible.forEach(d=>{const k=Math.round(d.lat/cell)+':'+Math.round(d.lng/cell);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(d)});groups.forEach(arr=>{const lat=arr.reduce((s,d)=>s+d.lat,0)/arr.length,lng=arr.reduce((s,d)=>s+d.lng,0)/arr.length,size=arr.length>40?44:arr.length>15?38:32;const icon=divIcon(`<div class="cluster-icon" style="width:${size}px;height:${size}px" aria-label="${arr.length} устройств"><span>${arr.length}</span></div>`,[size,size]);L.marker([lat,lng],{icon,keyboard:true}).addTo(markerLayer).bindPopup(`<b>${arr.length} СИМ</b><br><small>Увеличьте масштаб, чтобы увидеть отдельные устройства.</small>`)});}else{visible.forEach(d=>{const col=d.type==='scooter'?'#167b62':'#34739a';L.circleMarker([d.lat,d.lng],{radius:5.5,weight:1.7,color:'#fff',fillColor:col,fillOpacity:.96}).addTo(markerLayer).bindPopup(devicePopup(d))})}}
 function renderGameMarkers(){if(!gameLayer||!map)return;gameLayer.clearLayers();state.devices.filter(d=>d.mission&&!state.missionReported.includes(d.id)).forEach(d=>L.marker([d.lat,d.lng],{icon:divIcon('<div class="mission-marker">✦</div>',[27,27])}).addTo(gameLayer).bindPopup(`<b>Игровая находка ${d.id}</b><br>Труднодоступное модельное устройство.<br><button class="map-btn" onclick="window.dispatchMission('${d.id}')">Открыть задание</button>`));if(!map.hasLayer(gameLayer))gameLayer.addTo(map)}
 // Полноэкранный Canvas heatmap: непрерывный слой на всей видимой территории карты.
 const CanvasHeatLayer=L.Layer.extend({initialize:function(kind){this.kind=kind},onAdd:function(m){this._map=m;this._canvas=L.DomUtil.create('canvas','forecast-heat-canvas');this._canvas.style.position='absolute';this._canvas.style.pointerEvents='none';m.getPane('heatPane').appendChild(this._canvas);m.on('moveend zoomend resize',this._redraw,this);this._redraw()},onRemove:function(m){m.off('moveend zoomend resize',this._redraw,this);if(this._canvas?.parentNode)this._canvas.parentNode.removeChild(this._canvas)},redraw:function(){this._redraw()},_redraw:function(){if(!this._map||!this._canvas)return;const m=this._map,size=m.getSize(),tl=m.containerPointToLayerPoint([0,0]),dpr=Math.min(window.devicePixelRatio||1,2);L.DomUtil.setPosition(this._canvas,tl);this._canvas.width=Math.max(1,Math.round(size.x*dpr));this._canvas.height=Math.max(1,Math.round(size.y*dpr));this._canvas.style.width=size.x+'px';this._canvas.style.height=size.y+'px';const ctx=this._canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size.x,size.y);const b=m.getBounds(),rows=26,cols=38,day=$('dayType')?.value||'monday',hour=state.mode==='forecast'?dayHour():18,zoom=m.getZoom(),zoomBoost=this.kind==='demand'?clamp((12.8-zoom)/4.2,0,1)*.27:0;const latStep=(b.getNorth()-b.getSouth())/rows,lngStep=(b.getEast()-b.getWest())/cols;const radius=Math.max(32,Math.min(90,Math.min(size.x/cols,size.y/rows)*1.42))*(1+(zoomBoost*.22));for(let r=0;r<=rows;r++){const lat=b.getNorth()-r*latStep;for(let c=0;c<=cols;c++){const lng=b.getWest()+c*lngStep,pt=m.latLngToContainerPoint([lat,lng]);const dem=demandAt(lat,lng,hour,day),raw=this.kind==='demand'?dem/1.25:(tariffAt(lat,lng,hour,day)-5.3)/9.5;const v=clamp(raw,0,1);if(v<.025)continue;const stops=this.kind==='demand'?[{p:0,c:[255,190,42]},{p:.52,c:[245,104,28]},{p:1,c:[155,15,42]}]:[{p:0,c:[73,54,156]},{p:.52,c:[155,70,182]},{p:1,c:[223,57,119]}];let lo=stops[0],hi=stops[2];if(v<=stops[1].p)hi=stops[1];else lo=stops[1];const t=clamp((v-lo.p)/(hi.p-lo.p),0,1),rgb=lo.c.map((x,i)=>Math.round(x+(hi.c[i]-x)*t)),alpha=clamp(.24+v*.34+zoomBoost,0,.82);const g=ctx.createRadialGradient(pt.x,pt.y,0,pt.x,pt.y,radius);g.addColorStop(0,`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`);g.addColorStop(.58,`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha*.62})`);g.addColorStop(1,`rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);ctx.fillStyle=g;ctx.fillRect(pt.x-radius,pt.y-radius,radius*2,radius*2)}}}});
@@ -983,7 +1224,7 @@ const pre=chooseScenarios(rough),unique=[];for(const k of ['economy','balanced',
 // Ограничиваем число обращений к публичному маршрутизатору: максимум три варианта, по два сегмента на вариант.
 const routed=[];let failures=[];for(const item of unique.slice(0,3)){try{setStatus(`Прокладываем маршруты по уличной сети: ${routed.length+1} из ${Math.min(unique.length,3)}…`,false);const walkRoute=await getNetworkRoute(state.start,item,'pedestrian');const rideRoute=await getNetworkRoute(item,state.end,'bicycle');const accessMin=walkRoute.timeMin,rideMin=rideRoute.timeMin,total=accessMin+rideMin,energyKm=rideRoute.distanceKm*(item.type==='bike'?1.05:1.2),chargeOk=item.range>=energyKm,rateNow=item.rateNow||currentRate(item),price=item.unlock+rateNow*rideMin;routed.push({...item,walkRoute,rideRoute,walkKm:walkRoute.distanceKm,rideKm:rideRoute.distanceKm,accessMin,rideMin,total,energyKm,chargeOk,rateNow,price,withinBudget:price<=budget,withinTime:total<=limit,approx:false})}catch(e){failures.push(`${item.id}: ${e.message}`)}}
 routedCandidates=routed.filter(d=>d.chargeOk);if(!routedCandidates.length){setStatus(failures.length?'Не удалось построить маршруты по уличной сети для выбранных устройств. Прямые линии не отображаются.':'Для выбранных устройств не хватило заряда с резервом 20%.',true);$('candidateCount').textContent=visible.length+' в изохроне';$('deviceList').innerHTML='<div class="device">Не удалось найти пригодный вариант с сетевым маршрутом.</div>';scenarioResults={};renderScenarioCards();return}
-scenarioResults=chooseScenarios(routedCandidates);$('candidateCount').textContent=`${visible.length} в изохроне · ${routedCandidates.length} проверены по сети`;$('routeLabel').textContent=`${state.start.name} → ${state.end.name}`;renderScenarioCards();if(failures.length)setStatus(`Маршрут построен по уличной сети для ${routedCandidates.length} вариантов. Некоторые кандидаты пропущены: ${failures.join('; ')}`,true);else setStatus(`Уличная сеть проверена: пеший подход и маршрут на СИМ построены для ${routedCandidates.length} сценарных кандидатов.`,false,true)
+scenarioResults=chooseScenarios(routedCandidates);$('candidateCount').textContent=`${visible.length} в изохроне · ${routedCandidates.length} проверены по сети`;$('routeLabel').textContent=`${state.start.name} → ${state.end.name}`;renderScenarioCards();if(COMPACT.matches)scrollToEl(document.querySelector('.result-card'));if(failures.length)setStatus(`Маршрут построен по уличной сети для ${routedCandidates.length} вариантов. Некоторые кандидаты пропущены: ${failures.join('; ')}`,true,false,true);else setStatus(`Уличная сеть проверена: пеший подход и маршрут на СИМ построены для ${routedCandidates.length} сценарных кандидатов.`,false,true)
 }catch(e){console.error(e);setStatus(`Не удалось завершить расчёт: ${e.message}. Проверь точку отправления, назначения и доступность маршрутизатора.`,true)}finally{btn.disabled=false;btn.textContent='Рассчитать варианты поездки'}}
 // Continuous city-wide model heatmap.
 function renderHourly(){const day=$('dayType').value,h=Number($('forecastHour').value),vals=Array.from({length:24},(_,i)=>timeFactor(i,day)),mx=Math.max(...vals);$('hourlyChart').innerHTML=vals.map((v,i)=>`<button class="hour ${i===h?'active':''}" data-hour="${i}" title="${String(i).padStart(2,'0')}:00 · индекс ${Math.round(v/mx*100)}"><span class="bar" style="height:${Math.max(3,v/mx*100)}%"></span><small>${i%3===0?String(i).padStart(2,'0'):''}</small></button>`).join('');document.querySelectorAll('[data-hour]').forEach(b=>b.addEventListener('click',()=>{$('forecastHour').value=b.dataset.hour;updateForecast()}));$('dayTypeBadge').textContent=DAY_NAMES[day]||'Выбранный день'}
@@ -991,14 +1232,20 @@ function updateForecast(){const h=dayHour(),day=$('dayType').value,max=Math.max(
 // Immediate game reward: one reported synthetic finding unlocks one free demo ride.
 function loadGame(){try{const s=JSON.parse(localStorage.getItem('simbalance-moscow-game-v6')||'{}');state.freeRideCredits=Number(s.credits)||0;state.missionReported=Array.isArray(s.reported)?s.reported:[];state.gameOrigin=state.devices.find(d=>d.id===s.originId)||null;state.gameDestination=s.destination||null;state.gameTicket=s.ticket||null}catch(e){state.freeRideCredits=0;state.missionReported=[];state.gameOrigin=null;state.gameDestination=null;state.gameTicket=null}}
 function saveGame(){try{localStorage.setItem('simbalance-moscow-game-v6',JSON.stringify({credits:state.freeRideCredits,reported:state.missionReported,originId:state.gameOrigin?.id||null,destination:state.gameDestination||null,ticket:state.gameTicket||null}))}catch(e){}}
-function renderGame(){const missions=state.devices.filter(d=>d.mission);$('missionList').innerHTML=missions.map(d=>`<div class="game-mission"><div><b>${d.type==='scooter'?'🛴 Электросамокат':'🚲 Электровелосипед'} · ${d.id}</b><small>Труднодоступная модельная точка · ${escapeHtml(d.zone)}<br>Координаты: ${d.lat.toFixed(4)}, ${d.lng.toFixed(4)}</small></div>${state.missionReported.includes(d.id)?'<span class="count">Найдено</span>':`<button data-report="${d.id}">Отметить находку</button>`}</div>`).join('');$('gameScore').textContent=state.freeRideCredits+' бесплатных поездок';$('freeRideStatus').textContent=state.freeRideCredits>0?'Награда открыта! Выбери пункт назначения на карте — поездка будет стоить 0 ₽ в демо-режиме.':(state.gameTicket?'Последняя демонстрационная бесплатная поездка уже активирована.':'Отметь одну игровую находку, чтобы сразу получить бесплатную поездку.');$('chooseGameDestination').disabled=state.freeRideCredits<1;$('activateFreeRide').disabled=!(state.freeRideCredits>0&&state.gameRoute);if(state.gameTicket){$('gameRideSummary').innerHTML=`<b>Демо-билет ${escapeHtml(state.gameTicket.id)}</b><br>${escapeHtml(state.gameTicket.from)} → ${escapeHtml(state.gameTicket.to)}<br>${fmtDistance(state.gameTicket.distanceKm)} · ${fmt(state.gameTicket.timeMin,0)} мин · 0 ₽.`}else{$('gameRideSummary').textContent=state.gameRoute?`Маршрут: ${fmtDistance(state.gameRoute.distanceKm)} · ${fmt(state.gameRoute.timeMin,0)} мин · к оплате 0 ₽.`:'Маршрут бесплатной поездки появится здесь после выбора пункта назначения.'}document.querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>reportMission(b.dataset.report)))}
-function reportMission(id){const d=state.devices.find(x=>x.id===id);if(!d||state.missionReported.includes(id))return;state.missionReported.push(id);state.freeRideCredits+=1;state.gameOrigin=d;state.gameRoute=null;state.gameDestination=null;state.gameTicket=null;if(gameRouteLayer)gameRouteLayer.clearLayers();saveGame();renderGame();renderMapLayers();setStatus(`Находка ${id} отмечена. Сразу разблокирована одна бесплатная поездка — выбери назначение на карте.`,false,true);$('freeRideStatus').textContent=`Отлично! За находку ${id} открыта бесплатная поездка. Теперь выбери любую точку назначения.`}
-async function setGameDestination(p){if(!state.gameOrigin){setStatus('Сначала отметь игровую находку.',true);return}state.gameDestination=p;state.end=p;setCoord('end',p);$('endName').value=p.name;$('freeRideStatus').textContent='Прокладываем бесплатный маршрут по уличной сети…';$('gameRideSummary').textContent='Ожидаем ответ маршрутизатора…';try{const route=await getNetworkRoute(state.gameOrigin,p,'bicycle');state.gameRoute=route;if(gameRouteLayer&&!map.hasLayer(gameRouteLayer))gameRouteLayer.addTo(map);gameRouteLayer.clearLayers();L.polyline(route.coords,{color:'#8a70d6',weight:5,opacity:.95}).addTo(gameRouteLayer);L.circleMarker([state.gameOrigin.lat,state.gameOrigin.lng],{radius:8,color:'#fff',weight:3,fillColor:'#7957bd',fillOpacity:1}).addTo(gameRouteLayer);L.circleMarker([p.lat,p.lng],{radius:8,color:'#fff',weight:3,fillColor:'#bd7a22',fillOpacity:1}).addTo(gameRouteLayer);map.fitBounds(L.latLngBounds(route.coords).pad(.12));renderGame();setStatus('Бесплатный маршрут построен по велосипедному графу OpenStreetMap через Valhalla (профиль — приближение для СИМ).',false,true)}catch(e){state.gameRoute=null;renderGame();$('freeRideStatus').textContent='Не удалось построить маршрут. Попробуй выбрать другую точку назначения.';setStatus(`Маршрутизатор временно недоступен: ${e.message}. Прямая линия вместо маршрута не показывается.`,true)}}
-window.dispatchMission=id=>{document.querySelector('[data-tab="game"]').click();const btn=document.querySelector(`[data-report="${id}"]`);if(btn)btn.scrollIntoView({behavior:'smooth',block:'center'})};
-$('chooseGameDestination').addEventListener('click',()=>{if(!state.freeRideCredits)return;state.clickMode='game-destination';setStatus('Кликни в любую точку на карте — это будет пункт назначения бесплатной поездки.',false,true)});
+function renderGame(){const missions=state.devices.filter(d=>d.mission);$('missionList').innerHTML=missions.map(d=>`<div class="game-mission"><div><b>${d.type==='scooter'?'🛴 Электросамокат':'🚲 Электровелосипед'} · ${d.id}</b><small>Труднодоступная модельная точка · ${escapeHtml(d.zone)}<br>Координаты: ${d.lat.toFixed(4)}, ${d.lng.toFixed(4)}</small></div>${state.missionReported.includes(d.id)?'<span class="count">Найдено</span>':`<button data-report="${d.id}">Отметить находку</button>`}</div>`).join('');$('gameScore').textContent=state.freeRideCredits+' бесплатных поездок';$('freeRideStatus').textContent=state.freeRideCredits>0?'Награда открыта! Выбери пункт назначения на карте — поездка будет стоить 0 ₽ в демо-режиме.':(state.gameTicket?'Последняя демонстрационная бесплатная поездка уже активирована.':'Отметь одну игровую находку, чтобы сразу получить бесплатную поездку.');$('chooseGameDestination').disabled=state.freeRideCredits<1;$('activateFreeRide').disabled=!(state.freeRideCredits>0&&state.gameRoute);if(state.gameTicket){$('gameRideSummary').innerHTML=`<b>Демо-билет ${escapeHtml(state.gameTicket.id)}</b><br>${escapeHtml(state.gameTicket.from)} → ${escapeHtml(state.gameTicket.to)}<br>${fmtDistance(state.gameTicket.distanceKm)} · ${fmt(state.gameTicket.timeMin,0)} мин · 0 ₽.`}else{$('gameRideSummary').textContent=state.gameRoute?`Маршрут: ${fmtDistance(state.gameRoute.distanceKm)} · ${fmt(state.gameRoute.timeMin,0)} мин · к оплате 0 ₽.`:'Маршрут бесплатной поездки появится здесь после выбора пункта назначения.'}document.querySelectorAll('[data-report]').forEach(b=>b.addEventListener('click',()=>reportMission(b.dataset.report)));updateMissionMore()}
+function updateMissionMore(){const list=$('missionList'),open=list.classList.contains('expanded'),b=$('missionMore');b.textContent=open?'Свернуть список':`Показать все задания (${list.children.length})`;b.setAttribute('aria-expanded',String(open))}
+function reportMission(id){const d=state.devices.find(x=>x.id===id);if(!d||state.missionReported.includes(id))return;state.missionReported.push(id);state.freeRideCredits+=1;state.gameOrigin=d;state.gameRoute=null;state.gameDestination=null;state.gameTicket=null;if(gameRouteLayer)gameRouteLayer.clearLayers();saveGame();renderGame();renderMapLayers();setStatus(`Находка ${id} отмечена. Сразу разблокирована одна бесплатная поездка — выбери назначение на карте.`,false,true);$('freeRideStatus').textContent=`Отлично! За находку ${id} открыта бесплатная поездка. Теперь выбери любую точку назначения.`;if(COMPACT.matches)scrollToEl(document.querySelector('.reward-new'))}
+async function setGameDestination(p){if(!state.gameOrigin){setStatus('Сначала отметь игровую находку.',true);return}state.gameDestination=p;state.end=p;setCoord('end',p);$('endName').value=p.name;$('freeRideStatus').textContent='Прокладываем бесплатный маршрут по уличной сети…';$('gameRideSummary').textContent='Ожидаем ответ маршрутизатора…';try{const route=await getNetworkRoute(state.gameOrigin,p,'bicycle');state.gameRoute=route;if(gameRouteLayer&&!map.hasLayer(gameRouteLayer))gameRouteLayer.addTo(map);gameRouteLayer.clearLayers();L.polyline(route.coords,{color:'#8a70d6',weight:5,opacity:.95}).addTo(gameRouteLayer);L.circleMarker([state.gameOrigin.lat,state.gameOrigin.lng],{radius:8,color:'#fff',weight:3,fillColor:'#7957bd',fillOpacity:1}).addTo(gameRouteLayer);L.circleMarker([p.lat,p.lng],{radius:8,color:'#fff',weight:3,fillColor:'#bd7a22',fillOpacity:1}).addTo(gameRouteLayer);map.fitBounds(L.latLngBounds(route.coords).pad(.12));renderGame();if(COMPACT.matches)scrollToEl($('sharedMapCard'),'center');setStatus('Бесплатный маршрут построен по велосипедному графу OpenStreetMap через Valhalla (профиль — приближение для СИМ).',false,true)}catch(e){state.gameRoute=null;renderGame();$('freeRideStatus').textContent='Не удалось построить маршрут. Попробуй выбрать другую точку назначения.';setStatus(`Маршрутизатор временно недоступен: ${e.message}. Прямая линия вместо маршрута не показывается.`,true)}}
+window.dispatchMission=id=>{setMapFull(false);document.querySelector('[data-tab="game"]').click();$('missionList').classList.add('expanded');updateMissionMore();const btn=document.querySelector(`[data-report="${id}"]`);if(btn)btn.scrollIntoView({behavior:'smooth',block:'center'})};
+$('chooseGameDestination').addEventListener('click',()=>{if(!state.freeRideCredits)return;state.clickMode='game-destination';showPicker(state.clickMode);setStatus('Кликни в любую точку на карте — это будет пункт назначения бесплатной поездки.',false,true)});
 $('activateFreeRide').addEventListener('click',()=>{if(!state.freeRideCredits||!state.gameRoute||!state.gameOrigin)return;state.freeRideCredits-=1;const id='SIM-DEMO-'+state.gameOrigin.id+'-'+String(Date.now()).slice(-4);state.gameTicket={id,from:state.gameOrigin.name,to:state.gameDestination?.name||'выбранная точка',distanceKm:state.gameRoute.distanceKm,timeMin:state.gameRoute.timeMin};saveGame();renderGame();$('freeRideStatus').textContent='🎉 Бесплатная поездка активирована! Демо-билет сформирован.';setStatus('Демо-билет создан. Он не действует в приложениях операторов.',false,true)});
 // Navigation between three product modes; a single Leaflet map is moved between views.
-document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+btn.dataset.tab).classList.add('active');state.mode=btn.dataset.tab;const slot=$(state.mode==='trip'?'tripMapSlot':state.mode==='forecast'?'forecastMapSlot':'gameMapSlot');if(slot&&$('sharedMapCard'))slot.appendChild($('sharedMapCard'));if(state.mode==='forecast')updateForecast();if(state.mode==='game')renderGame();if(map)setTimeout(()=>{map.invalidateSize();renderMapLayers()},130)}));
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{endPicker(false);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+btn.dataset.tab).classList.add('active');state.mode=btn.dataset.tab;const slot=$(state.mode==='trip'?'tripMapSlot':state.mode==='forecast'?'forecastMapSlot':'gameMapSlot');if(slot&&$('sharedMapCard'))slot.appendChild($('sharedMapCard'));if(state.mode==='forecast')updateForecast();if(state.mode==='game')renderGame();if(COMPACT.matches)window.scrollTo({top:0,behavior:'instant'});if(map)setTimeout(()=>{map.invalidateSize();renderMapLayers()},130)}));
+$('mapExpand').addEventListener('click',()=>{if(state.clickMode){endPicker();return}setMapFull(!$('sharedMapCard').classList.contains('is-full'))});
+$('mapPickCancel').addEventListener('click',()=>endPicker());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')endPicker()});
+$('missionMore').addEventListener('click',()=>{const open=$('missionList').classList.toggle('expanded');updateMissionMore();if(!open)scrollToEl($('missionList'),'nearest')});
+COMPACT.addEventListener('change',()=>{if(!COMPACT.matches)setMapFull(false)});
 $('pickStart').addEventListener('click',()=>setClickMode('start'));$('pickEnd').addEventListener('click',()=>setClickMode('end'));$('resetStart').addEventListener('click',()=>setPoint('start',DEFAULT_START));$('resetEnd').addEventListener('click',()=>setPoint('end',DEFAULT_END));
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p=PRESETS[b.dataset.preset];setPoint('start',p.start);setPoint('end',p.end);if(map)map.fitBounds([[p.start.lat,p.start.lng],[p.end.lat,p.end.lng]],{padding:[35,35],maxZoom:15});}));
 $('walkMinutes').addEventListener('input',handleWalkTimeInput);$('walkMinutes').addEventListener('change',()=>{if(state.walkFilterActive){walkLimit();scheduleIsochrone(true)}});$('walkMinutes').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleWalkTimeInput();if(state.walkFilterActive)requestIsochrone(true)}});$('isochroneBtn').addEventListener('click',()=>{if(state.walkFilterActive)requestIsochrone(true)});$('budget').addEventListener('change',budgetLimit);$('timeLimit').addEventListener('change',tripTimeLimit);$('calculateBtn').addEventListener('click',calculate);
